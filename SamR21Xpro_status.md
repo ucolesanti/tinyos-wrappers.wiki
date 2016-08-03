@@ -1,4 +1,4 @@
-#Clock configuration
+# Clock configuration
 The clock configuration file for Sam M0+ chips is located in tos/platforms/platform_name/config/conf_clocks.h . Basically the clock system of M0+ architecture is extremely flexible: it is based on 7 clock sources and 9 clock generators.
 The clock sources are:
 * An 8Mhz internal oscillator (default clock source at power on)
@@ -26,7 +26,7 @@ Another strength of this clocking mechanism is provided by the **OnDemand** and 
 N.B. this table does not apply to the internal ultra-low power 32khz crystal which is always enabled and running.
 
 ## Default clock configuration
-In this port, the default clock configuration of the SamR21 is the following:
+The conf_clock.h file of the SamR21 Xplained Pro platform is configured as follows:
 * 8Mhz internal oscillator: enabled, OnDemand and RunStandby enabled
 * External oscillator: disabled
 * External 32Khz oscillator: disabled
@@ -42,3 +42,16 @@ The generic clocks are mapped as follows:
 * GCLK3: enabled, takes internal 8Mhz oscillator as input - used for most peripherals such as Sercom (Spi,Usart,I2C), Port, ExtI
 * GCLK4: enabled, takes DFLL@48Mhz as input - used for USB peripheral
 * GCLK5-8: disabled
+
+## Increasing clock up to 48Mhz
+The Main System clock can be clocked by the DPLL running up to 48Mhz. All you need to do is to modify the conf_clocks.h file as follows:
+1. In the System clock bus configuration increase wait states to 2:
+`#  define CONF_CLOCK_FLASH_WAIT_STATES            2`
+2. In the System clock source DFLL configuration change Loop Mode to Open:
+`#  define CONF_CLOCK_DFLL_LOOP_MODE               SYSTEM_CLOCK_DFLL_LOOP_MODE_OPEN`
+3. In the Configure GCLK generator 0 (Main Clock), update the clock source to DFLL:
+`#  define CONF_CLOCK_GCLK_0_CLOCK_SOURCE          SYSTEM_CLOCK_SOURCE_DFLL`
+4. In the Configure GCLK generator 4 disable the generic clock:
+`#  define CONF_CLOCK_GCLK_4_ENABLE                false`
+
+These settings will increase the system clock to 48Mhz, but will disable the Usb peripheral (which can be re-enabled using the DPLL and an external 32khx crystal, clock [here](USB_clock) to check how)
