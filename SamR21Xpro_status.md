@@ -3,7 +3,7 @@ The clock configuration file for Sam M0+ chips is located in tos/platforms/platf
 The clock sources are:
 * An 8Mhz internal oscillator (default clock source at power on)
 * An external multi-purpose crystall oscillator: can operate with an external clock or with a 0.4..32Mhz crystal
-* A 32Khz external crystal oscillator: can operate with an external clock or with a 32768Khz crystal
+* A 32Khz external crystal oscillator: can operate with an external clock or with a 32768hz crystal
 * An internal 32Khz oscillator
 * An ultra-low power 32Khz oscillator which is always on
 * A Digital Frequency Locked Loop (DFLL) up to 48Mhz which can operate in closed-loop or open-loop mode
