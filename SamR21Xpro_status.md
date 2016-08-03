@@ -45,13 +45,21 @@ The generic clocks are mapped as follows:
 
 ## Increasing clock up to 48Mhz
 The Main System clock can be clocked by the DPLL running up to 48Mhz. All you need to do is to modify the conf_clocks.h file as follows:
+
 1. In the System clock bus configuration increase wait states to 2:
+
 `#  define CONF_CLOCK_FLASH_WAIT_STATES            2`
+
 2. In the System clock source DFLL configuration change Loop Mode to Open:
+
 `#  define CONF_CLOCK_DFLL_LOOP_MODE               SYSTEM_CLOCK_DFLL_LOOP_MODE_OPEN`
+
 3. In the Configure GCLK generator 0 (Main Clock), update the clock source to DFLL:
+
 `#  define CONF_CLOCK_GCLK_0_CLOCK_SOURCE          SYSTEM_CLOCK_SOURCE_DFLL`
+
 4. In the Configure GCLK generator 4 disable the generic clock:
+
 `#  define CONF_CLOCK_GCLK_4_ENABLE                false`
 
 These settings will increase the system clock to 48Mhz, but will disable the Usb peripheral (which can be re-enabled using the DPLL and an external 32khx crystal, clock [here](USB_clock) to check how)
