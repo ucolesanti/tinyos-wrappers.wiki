@@ -23,6 +23,8 @@ Another strength of this clocking mechanism is provided by the **OnDemand** and 
 | Standby | 1 | 0 | Stop |
 | Standby | 1 | 1 | Run when requested |
 
+N.B. this table does not apply to the internal ultra-low power 32khz crystal which is always enabled and running.
+
 ## Default clock configuration
 In this port, the default clock configuration of the SamR21 is the following:
 * 8Mhz internal oscillator: enabled, OnDemand and RunStandby enabled
@@ -37,6 +39,6 @@ The generic clocks are mapped as follows:
 * GCLK0: enabled, takes internal 8Mhz oscillator as input - used as main clock source
 * GCLK1: disabled
 * GCLK2: enabled, takes internal 32Khz oscillator as input - used as RTC clock source
-* GCLK3: enabled, takes internal 8Mhz oscillator as input - used for peripherals as Sercom (Spi,Usart,I2C), Port, ExtI
+* GCLK3: enabled, takes internal 8Mhz oscillator as input - used for most peripherals such as Sercom (Spi,Usart,I2C), Port, ExtI
 * GCLK4: enabled, takes DFLL@48Mhz as input - used for USB peripheral
 * GCLK5-8: disabled
