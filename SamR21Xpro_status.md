@@ -58,4 +58,17 @@ The Main System clock can be clocked by the DPLL running up to 48Mhz. All you ne
 4. In the Configure GCLK generator 4 disable the generic clock:
 `#  define CONF_CLOCK_GCLK_4_ENABLE                false`
 
-These settings will increase the system clock to 48Mhz, but will disable the Usb peripheral (which can be re-enabled using the DPLL and an external 32khz crystal, clock [here](USB_clock) to check how)
+These settings will increase the system clock to 48Mhz, but will disable the Usb peripheral (which can be re-enabled using the DPLL and an external 32khz crystal, click [here](USB_clock) to check how)
+
+# Serial Configuration
+The SamR21 provides up to 6 serial peripherals named **SERCOM**. Each one can be configured to act as an SPI, USART or I2C interface and can be mapped on different port pins (check table 5-1 "PORT Function Multiplexing" on the SamR21 datasheet for multiplexer configuration and port mapping based on the chip model). In tos/platforms/platform_name/config/conf_sercom.h you can edit sercom configuration by selecting the sercom speed, the generic clock generator that is uses (by default they all use GCLK3 which is clocked by the internal 8Mhz oscillator), the multiplexer configuration and the pins to which it maps the serial functionality. As an example, SERCOM4 configuration, which is internally connected to the RF233 transceiver, is configured as follows:
+
+```
+#define SERCOM4_SPEED 4000000UL
+#define SERCOM4_GENERATOR GCLK_GENERATOR_3
+#define SERCOM4_MUX RF_SPI_SERCOM_MUX_SETTING
+#define SERCOM4_PAD0 RF_SPI_SERCOM_PINMUX_PAD0
+#define SERCOM4_PAD1 PINMUX_UNUSED
+#define SERCOM4_PAD2 RF_SPI_SERCOM_PINMUX_PAD2
+#define SERCOM4_PAD3 RF_SPI_SERCOM_PINMUX_PAD3
+```
