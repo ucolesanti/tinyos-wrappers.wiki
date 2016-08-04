@@ -61,7 +61,9 @@ The Main System clock can be clocked by the DPLL running up to 48Mhz. All you ne
 These settings will increase the system clock to 48Mhz, but will disable the Usb peripheral (which can be re-enabled using the DPLL and an external 32khz crystal, click [here](USB_clock) to check how)
 
 # Serial Configuration
-The SamR21 provides up to 6 serial peripherals named **SERCOM**. Each one can be configured to act as an SPI, USART or I2C interface and can be mapped on different port pins (check table 5-1 "PORT Function Multiplexing" on the SamR21 datasheet for multiplexer configuration and port mapping based on the chip model). In **tos/platforms/platform_name/config/conf_sercom.h** you can edit sercom configuration by selecting the sercom speed, the generic clock generator that it uses (by default they all use GCLK3 which is clocked by the internal 8Mhz oscillator), the multiplexer configuration and the pins to which it maps the serial functionality. As an example, SERCOM4 configuration, which is internally connected to the RF233 transceiver, is configured as follows:
+The SamR21 provides up to 6 serial peripherals named **SERCOM**. Each one can be configured to act as an SPI, USART or I2C interface and can be mapped on different port pins based on Port function multiplexing (check table 5-1 "PORT Function Multiplexing" on the SamR21 datasheet for multiplexer configuration and port mapping based on the chip model). In addition, the signals from SPI, I2C and Usart have signals that are routed to the Sercom pads through an additional multiplexer which allows to switch the serial signals (e.g. CLK,MISO,MOSI) between Sercom pads.
+
+In **tos/platforms/platform_name/config/conf_sercom.h** you can edit sercom configuration by selecting the sercom speed, the generic clock generator that it uses (by default they all use GCLK3 which is clocked by the internal 8Mhz oscillator), the multiplexer configuration and the pins to which it maps the serial functionality. As an example, SERCOM4 configuration, which acts as an SPI interface and is internally connected to the RF233 transceiver, is configured as follows:
 
 ```
 #define SERCOM4_SPEED 4000000UL
@@ -72,3 +74,5 @@ The SamR21 provides up to 6 serial peripherals named **SERCOM**. Each one can be
 #define SERCOM4_PAD2 RF_SPI_SERCOM_PINMUX_PAD2
 #define SERCOM4_PAD3 RF_SPI_SERCOM_PINMUX_PAD3
 ```
+
+Thus, the SPI is configured to run at 4Mhz taking the clock from GCLK3. The multiplexer is configured to use channel E
