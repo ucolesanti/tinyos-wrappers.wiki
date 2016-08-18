@@ -1,5 +1,5 @@
 # Updated port status:
-|Functionality| SamD20Xpro | SamD21Xpro | SamR21Xpro | Notes |
+|Functionality| D20Xpro | D21Xpro | R21Xpro | Notes |
 |---|---|---|---|---|
 | McuSleep | yes | yes | yes | Errata avoids the platforms to reach their full sleep state (which sould be around 2uA). The measured sleep current is approx. 80uA. |
 | GeneralIO | yes | yes | yes ||
