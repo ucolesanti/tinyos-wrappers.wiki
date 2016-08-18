@@ -75,4 +75,10 @@ In **tos/platforms/platform_name/config/conf_sercom.h** you can edit sercom conf
 #define SERCOM4_PAD3 RF_SPI_SERCOM_PINMUX_PAD3
 ```
 
-Thus, the SPI is configured to run at 4Mhz taking the clock from GCLK3. The third line sets the internal multiplexer to route MISO on Pad0, MOSI on Pad2, SCK on Pad3 and SlaveSelect on Pad1. Lines 4-7 set the Sercom to map Pad0 (MISO) on Port PC19 with Port Function multiplexing F, do not use Pad1 (we are not using the SlaveSelect functionality), map Pad2 (MOSI) on Port PB30 with Port Function multiplexing F, finally it maps Pad3 (CLK) on Port PC18 with Port Function multiplexing F. Note that RF_SPI_SERCOM_PINMUX_PADx are just redefined in the platform file **/tos/chips/cortex/sam/xdk-asf-3.31.0/boards/samr21_xplained_pro.h** .
+Thus, the SPI is configured to run at 4Mhz taking the clock from GCLK3. The third line sets the internal multiplexer to route MISO on Pad0, MOSI on Pad2, SCK on Pad3 and SlaveSelect on Pad1. Lines 4-7 set the Sercom to map Pad0 (MISO) on Port PC19 with Port Function multiplexing F, do not use Pad1 (we are not using the SlaveSelect functionality), map Pad2 (MOSI) on Port PB30 with Port Function multiplexing F, finally it maps Pad3 (CLK) on Port PC18 with Port Function multiplexing F (again, check table 5-1 "PORT Function Multiplexing" on the SamR21 datasheet for multiplexer configuration and port mapping based on the chip model). Please note that RF_SPI_SERCOM_PINMUX_PADx are just redefined in the platform file **/tos/chips/cortex/sam/xdk-asf-3.32.0/boards/samr21_xplained_pro.h** as follows:
+```
+#define RF_SPI_SERCOM_PINMUX_PAD0  PINMUX_PC19F_SERCOM4_PAD0
+#define RF_SPI_SERCOM_PINMUX_PAD1  PINMUX_PB31D_SERCOM5_PAD1
+#define RF_SPI_SERCOM_PINMUX_PAD2  PINMUX_PB30F_SERCOM4_PAD2
+#define RF_SPI_SERCOM_PINMUX_PAD3  PINMUX_PC18F_SERCOM4_PAD3
+```
