@@ -103,8 +103,11 @@ The PlatformSerial configuration (for SerialActiveMessage) on the R21 uses SERCO
 #define SERCOM0_PAD2 EDBG_CDC_SERCOM_PINMUX_PAD2
 #define SERCOM0_PAD3 EDBG_CDC_SERCOM_PINMUX_PAD3
 ```
-Again, the first two lines set the interface speed to 115200kbps and clock generator 3 as the peripheral clock. EDBG_CDC_SERCOM
-
+Again, the first two lines set the interface speed to 115200kbps and clock generator 3 as the peripheral clock. In line 3, EDBG_CDC_SERCOM_MUX_SETTING is defined in the platform file **/tos/chips/cortex/sam/xdk-asf-3.32.0/boards/samr21_xplained_pro.h** as follows:
+```
+#define EDBG_CDC_SERCOM_MUX_SETTING  USART_RX_1_TX_0_XCK_1
+```
+This value sets the internal multiplexer to route TX on Pad0, and RX on Pad1. Finally, lines 4-7 map Pad0 (TX) on Port PA04 with Port Function multiplexing D and  Pad1 (RX) on Port PA05 with Port Function multiplexing D. Pad 3 and Pad 4 are left unused.
 ```
 #define EDBG_CDC_SERCOM_PINMUX_PAD0  PINMUX_PA04D_SERCOM0_PAD0
 #define EDBG_CDC_SERCOM_PINMUX_PAD1  PINMUX_PA05D_SERCOM0_PAD1
