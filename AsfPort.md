@@ -1,1 +1,45 @@
-Under construction...
+# Principle
+The wrapping is made by providing a glueing code in **tos/chips/cortex/sam/samm0p/wrapper** folder. Here, each component provides one or more tinyos interface and implements it by using Atmel Software Framework functions. As an example, SamGpioP.nc component provides GeneralIO interfaces for all pins of the mcu. The implementation makes use of several ASF calls provided by the **port.c** file in **tos/chips/cortex/sam/xdk-asf-version_number/sam0/drivers/port/**. The port.c file is externally compiled by adding an entry in the **samm0p.family** file in **support/make/families** as follows:
+```
+TOSMAKE_ADDITIONAL_INPUTS+=$(TINYOS_ROOT_DIR_ADDITIONAL)/tos/chips/cortex/sam/xdk-asf-version_number/sam0/drivers/port/port.c
+```
+The family file is then included in the target file (e.g., samr21xpro.target) which causes the port.c file to be compiled toghether with the nesc code. By importing the corresponding header file **port.h** in the nesc code of the component, it is possible to use the ASF functions.
+
+This very simple idea comes with some drawbacks:
+* We completely loose the 3-layer principle of TinyOS (Hpl,Hal,Hil) and the ASF functions are visible to all the modules which is not very nice w.r.t. the component design of TinyOS.
+* All the external c files will be compiled even if the relative wrapping component is never used in the TinyOS code which makes the compilation pretty slow if compared to the pure TinyOS one.
+* The rom and ram footprint is greater than a pure TinyOS implementation, even if the compiler does a pretty good optimization job.
+
+### Note
+In a previous implementation of this wrapping code, I was not using external c files, rather I was creating an Hplxxxxx component for each c file of the ASF that was encapsulating the c code of the ASF. Each HPL component was providing an interface with commands that were having the same name of the c code functions. As an example, the port.c file was encapsulated in an HplSamPortP.nc component which was providing the HplPort.nc interface with the following commands:
+```
+interface HplPort{
+async command void port_pin_set_config(
+			const uint8_t gpio_pin,
+			const struct port_config *const config);
+
+	async command void port_group_set_config(
+			PortGroup *const port,
+			const uint32_t mask,
+			const struct port_config *const config);
+
+	async command void port_get_config_defaults(
+				struct port_config *const config);
+
+	async command asf_bool_t port_pin_get_input_level(
+				const uint8_t gpio_pin);
+
+	async command asf_bool_t port_pin_get_output_level(
+				const uint8_t gpio_pin);
+
+	async command void port_pin_set_output_level(
+				const uint8_t gpio_pin,
+				const asf_bool_t level);
+
+	async command void port_pin_toggle_output_level(
+				const uint8_t gpio_pin);
+}
+```
+All these commands correspond to ASF c functions, thus by wiring the interface to another component it was possible to call each functions keeping the component design safe, the compilation faster and more efficient and the overall design more TinyOS friendly. However, this job was pretty tedious (especially re-wiring everything and updating the code to be compliant to C89) and it was hard to update each file in order to align the ASF version (which changes once each 2-3 months) with the wrapping code. This is the reason why I changed the approach with a less efficient but much more flexible implementation (actually, it took me just an hour to align the previous 3.31.0.46 asf version to the new 3.32.0.48).
+
+### Patches
