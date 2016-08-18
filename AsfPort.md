@@ -1,5 +1,5 @@
 # Principle
-The wrapping is made by providing a glueing code in **tos/chips/cortex/sam/samm0p/wrapper** folder. Here, each component provides one or more tinyos interface and implements it by using Atmel Software Framework functions. As an example, SamGpioP.nc component provides GeneralIO interfaces for all pins of the mcu. The implementation makes use of several ASF calls provided by the **port.c** file in **tos/chips/cortex/sam/xdk-asf-version_number/sam0/drivers/port/**. The port.c file is externally compiled by adding an entry in the **samm0p.family** file in **support/make/families** as follows:
+The wrapping is made by providing a glueing code in **tos/chips/cortex/sam/samm0p/wrapper** folder. Here, each component provides one or more tinyos interface and implements it by using Atmel Software Framework (ASF) functions. As an example, SamGpioP.nc component provides GeneralIO interfaces for all pins of the mcu. The implementation makes use of several ASF calls provided by the **port.c** file in **tos/chips/cortex/sam/xdk-asf-version_number/sam0/drivers/port/**. The port.c file is externally compiled by adding an entry in the **samm0p.family** file in **support/make/families** as follows:
 ```
 TOSMAKE_ADDITIONAL_INPUTS+=$(TINYOS_ROOT_DIR_ADDITIONAL)/tos/chips/cortex/sam/xdk-asf-version_number/sam0/drivers/port/port.c
 ```
