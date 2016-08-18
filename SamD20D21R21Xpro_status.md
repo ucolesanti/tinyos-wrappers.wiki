@@ -53,13 +53,13 @@ Another strength of this clocking mechanism is provided by the **OnDemand** and 
 N.B. this table does not apply to the internal ultra-low power 32khz crystal which is always enabled and running.
 
 ## Default clock configuration
-The conf_clock.h file of the SamR21 Xplained Pro platform is configured as follows:
+The conf_clock.h file of the SamD20/D21/R21 Xplained Pro platform is configured as follows:
 * 8Mhz internal oscillator: enabled, OnDemand and RunStandby enabled
 * External oscillator: disabled
 * External 32Khz oscillator: disabled
 * Internal 32Khz oscillator: enabled, OnDemand and RunStdby enabled
 * Ultra-low power 32Khz oscillator: always enabled
-* DFLL@48Mhz: enabled, OnDemand enabled, running in USB recovery mode
+* DFLL@48Mhz: enabled, OnDemand enabled, running in USB recovery mode (for R21 only, disabled for D20 and D21)
 * FDPLL@96Mhz: disabled
 
 The generic clocks are mapped as follows:
@@ -67,7 +67,7 @@ The generic clocks are mapped as follows:
 * GCLK1: disabled
 * GCLK2: enabled, takes internal 32Khz oscillator as input - used as RTC clock source
 * GCLK3: enabled, takes internal 8Mhz oscillator as input - used for most peripherals such as Sercom (Spi,Usart,I2C), Port, ExtI
-* GCLK4: enabled, takes DFLL@48Mhz as input - used for USB peripheral
+* GCLK4: enabled, takes DFLL@48Mhz as input - used for USB peripheral (for R21 onlu, disabled for D20 and D21)
 * GCLK5-8: disabled
 
 ## Increasing clock up to 48Mhz
@@ -85,15 +85,15 @@ The Main System clock can be clocked by the DPLL running up to 48Mhz. All you ne
 4. In the Configure GCLK generator 4 disable the generic clock:
 `#  define CONF_CLOCK_GCLK_4_ENABLE                false`
 
-These settings will increase the system clock to 48Mhz, but will disable the Usb peripheral (which can be re-enabled using the DPLL and an external 32khz crystal, click [here](USB_clock) to check how)
+These settings will increase the system clock to 48Mhz, but will disable the Usb peripheral on SamR21 platform (which can be re-enabled using the DPLL and an external 32khz crystal, click [here](USB_clock) to check how)
 
 # Serial Configuration
-The SamR21 provides up to 6 serial peripherals named **SERCOM**. Each one can be configured to act as an SPI, USART or I2C interface and can be mapped on different port pins based on Port function multiplexing (check table 5-1 "PORT Function Multiplexing" on the SamR21 datasheet for multiplexer configuration and port mapping based on the chip model). In addition, the SPI, I2C and Usart have signals that are routed to the Sercom pads through an additional multiplexer which allows to switch the serial signals (e.g. CLK,MISO,MOSI) between Sercom pads.
+The SamD20/D21 and R21 provide up to 6 serial peripherals named **SERCOM**. Each one can be configured to act as an SPI, USART or I2C interface and can be mapped on different port pins based on Port function multiplexing (check table 5-1 "PORT Function Multiplexing" on the SamR21 datasheet for multiplexer configuration and port mapping based on the chip model). In addition, the SPI, I2C and Usart have signals that are routed to the Sercom pads through an additional multiplexer which allows to switch the serial signals (e.g. CLK,MISO,MOSI) between Sercom pads.
 
 In **tos/platforms/platform_name/config/conf_sercom.h** you can edit sercom configuration by selecting the sercom speed, the generic clock generator that it uses (by default they all use GCLK3 which is clocked by the internal 8Mhz oscillator), the multiplexer configuration and the pins to which it maps the serial functionality. 
 
-## Spi Configuration Example
-As an example, SERCOM4 configuration, which acts as an SPI interface and is internally connected to the RF233 transceiver, is configured in conf_sercom.h as follows:
+## Spi Configuration Example (on SamR21 Xplained Pro)
+As an example, SERCOM4 configuration, which acts as an SPI interface and is internally connected to the RF233 transceiver on the SamR21, is configured in conf_sercom.h as follows:
 
 ```
 #define SERCOM4_SPEED 4000000UL
@@ -119,7 +119,7 @@ Lines 4-7 set the Sercom to map Pad0 (MISO) on Port PC19 with Port Function mult
 #define RF_SPI_SERCOM_PINMUX_PAD3  PINMUX_PC18F_SERCOM4_PAD3
 ```
 
-## Usart Configuration Example
+## Usart Configuration Example (on SamR21 Xplained Pro)
 The PlatformSerial configuration (for SerialActiveMessage) on the R21 uses SERCOM0 which is connected to the debugger chip (EDBG) which in turn provides a Virtual Com Port (VCP) over the debugger USB port. The SERCOM0 configuration in conf_sercom.h can be found below:
 ```
 #define SERCOM0_SPEED 115200UL
