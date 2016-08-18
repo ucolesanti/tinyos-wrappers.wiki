@@ -52,7 +52,7 @@ typedef uint32_t asf_bool_t;
 #define false     0 
 #define true      1
 ```
-this code enables the c files to compile by using the correct types, but requires to rename all bool keyword in the c code to asf_bool_t.
+this code enables the c files to compile by using the correct types, but requires the renaming of all bool variables to asf_bool_t in all the c files that are used in this port.
 The stdbool.h header needs to be commented out also in the **io.h** file that can be found in **tos/chips/cortex/sam/asf-sdk-version_number/sam0/utils/header_files**.
 
 ### module keyword
