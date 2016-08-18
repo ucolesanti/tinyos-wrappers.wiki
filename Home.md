@@ -5,7 +5,7 @@ The purpose of tinyos-wrappers is to provide TinyOS on top of other existing fra
 
 # Current status
 Currently supported frameworks:
-* Atmel - Atmel Software Framework (version 3.31.0.46) - checkout how the wrapping works [here](AsfPort).
+* Atmel - Atmel Software Framework (version 3.32.0.48) - checkout how the wrapping works [here](AsfPort).
 * STMicroelectronics - Stm32CubeL4 (version 1.5.0) - checkout how the wrapping works [here](Stm32L4Port).
 
 Currently supported platforms:
