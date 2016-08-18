@@ -58,5 +58,5 @@ The stdbool.h header needs to be commented out also in the **io.h** file that ca
 ### module keyword
 Unfortunately, in some c files of the ASF, the **module** keyword in TinyOS is used for some variables. These variables need to be renamed (I used asf_module instead).
 
-### Ansi C99 vs C89
+### C99 vs C89
 The ASF code is written following ANSI C99 while TinyOS, as far as I know, must be written in C89. This is the reason why all the external files are compiled by giving the **-std=c99** argument to the compiler. However, few header files written in C99, have some inlining that are used in the TinyOS wrappers and generate compiler errors. In this case, I need to manually change the code to make it C89 compliant (which typically consists in moving local variables declaration at the beginning of the C function, not a big deal).
