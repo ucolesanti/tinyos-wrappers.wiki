@@ -65,7 +65,7 @@ The SamR21 provides up to 6 serial peripherals named **SERCOM**. Each one can be
 
 In **tos/platforms/platform_name/config/conf_sercom.h** you can edit sercom configuration by selecting the sercom speed, the generic clock generator that it uses (by default they all use GCLK3 which is clocked by the internal 8Mhz oscillator), the multiplexer configuration and the pins to which it maps the serial functionality. 
 
-### Spi Configuration Example
+## Spi Configuration Example
 As an example, SERCOM4 configuration, which acts as an SPI interface and is internally connected to the RF233 transceiver, is configured in conf_sercom.h as follows:
 
 ```
@@ -78,9 +78,36 @@ As an example, SERCOM4 configuration, which acts as an SPI interface and is inte
 #define SERCOM4_PAD3 RF_SPI_SERCOM_PINMUX_PAD3
 ```
 
-Thus, the SPI is configured to run at 4Mhz taking the clock from GCLK3. The third line sets the internal multiplexer to route MISO on Pad0, MOSI on Pad2, SCK on Pad3 and SlaveSelect on Pad1. Lines 4-7 set the Sercom to map Pad0 (MISO) on Port PC19 with Port Function multiplexing F, do not use Pad1 (we are not using the SlaveSelect functionality), map Pad2 (MOSI) on Port PB30 with Port Function multiplexing F, finally it maps Pad3 (CLK) on Port PC18 with Port Function multiplexing F (again, check table 5-1 "PORT Function Multiplexing" on the SamR21 datasheet for multiplexer configuration and port mapping based on the chip model). Please note that RF_SPI_SERCOM_PINMUX_PADx are just redefined in the platform file **/tos/chips/cortex/sam/xdk-asf-3.32.0/boards/samr21_xplained_pro.h** as follows:
+Thus, the SPI is configured to run at 4Mhz taking the clock from GCLK3. In the third line, RF_SPI_SERCOM_MUX_SETTING is  defined in the platform file **/tos/chips/cortex/sam/xdk-asf-3.32.0/boards/samr21_xplained_pro.h** as follows:
+
+```
+#define RF_SPI_SERCOM_MUX_SETTING  SPI_SIGNAL_MUX_SETTING_E
+```
+This value sets the internal multiplexer to route MISO on Pad0, MOSI on Pad2, SCK on Pad3 and SlaveSelect on Pad1. 
+
+Lines 4-7 set the Sercom to map Pad0 (MISO) on Port PC19 with Port Function multiplexing F, do not use Pad1 (we are not using the SlaveSelect functionality), map Pad2 (MOSI) on Port PB30 with Port Function multiplexing F, finally it maps Pad3 (CLK) on Port PC18 with Port Function multiplexing F (again, check table 5-1 "PORT Function Multiplexing" on the SamR21 datasheet for multiplexer configuration and port mapping based on the chip model). Please note that RF_SPI_SERCOM_PINMUX_PADx are defined in the platform file **/tos/chips/cortex/sam/xdk-asf-3.32.0/boards/samr21_xplained_pro.h** as follows:
 ```
 #define RF_SPI_SERCOM_PINMUX_PAD0  PINMUX_PC19F_SERCOM4_PAD0
 #define RF_SPI_SERCOM_PINMUX_PAD2  PINMUX_PB30F_SERCOM4_PAD2
 #define RF_SPI_SERCOM_PINMUX_PAD3  PINMUX_PC18F_SERCOM4_PAD3
+```
+
+## Usart Configuration Example
+The PlatformSerial configuration (for SerialActiveMessage) on the R21 uses SERCOM0 which is connected to the debugger chip (EDBG) which in turn provides a Virtual Com Port (VCP) over the debugger USB port. The SERCOM0 configuration in conf_sercom.h can be found below:
+```
+#define SERCOM0_SPEED 115200UL
+#define SERCOM0_GENERATOR GCLK_GENERATOR_3
+#define SERCOM0_MUX EDBG_CDC_SERCOM_MUX_SETTING
+#define SERCOM0_PAD0 EDBG_CDC_SERCOM_PINMUX_PAD0
+#define SERCOM0_PAD1 EDBG_CDC_SERCOM_PINMUX_PAD1
+#define SERCOM0_PAD2 EDBG_CDC_SERCOM_PINMUX_PAD2
+#define SERCOM0_PAD3 EDBG_CDC_SERCOM_PINMUX_PAD3
+```
+Again, the first two lines set the interface speed to 115200kbps and clock generator 3 as the peripheral clock. EDBG_CDC_SERCOM
+
+```
+#define EDBG_CDC_SERCOM_PINMUX_PAD0  PINMUX_PA04D_SERCOM0_PAD0
+#define EDBG_CDC_SERCOM_PINMUX_PAD1  PINMUX_PA05D_SERCOM0_PAD1
+#define EDBG_CDC_SERCOM_PINMUX_PAD2  PINMUX_UNUSED
+#define EDBG_CDC_SERCOM_PINMUX_PAD3  PINMUX_UNUSED
 ```
