@@ -42,7 +42,7 @@ async command void port_pin_set_config(
 ```
 All these commands correspond to ASF c functions, thus by wiring the interface to another component it was possible to call each functions keeping the component design safe, the compilation faster and more efficient and the overall design more TinyOS friendly. However, this job was pretty tedious (especially re-wiring everything and updating the code to be compliant to C89) and it was hard to update each file in order to align the ASF version (which changes once each 2-3 months) with the wrapping code. This is the reason why I changed the approach with a less efficient but much more flexible implementation (actually, it took me just an hour to align the previous 3.31.0.46 asf version to the new 3.32.0.48).
 
-## Patches
+# Patches
 Despite the inclusion of the ASF code is pretty straightforward, some changes need to be performed in some specific files due to declaration conflicts, keywords etc...
 
 ### bool conflict
