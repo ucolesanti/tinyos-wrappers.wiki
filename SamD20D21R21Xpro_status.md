@@ -4,16 +4,26 @@
 | McuSleep | yes | yes | yes | Errata avoids the platforms to reach their full sleep state (which sould be around 2uA). The measured sleep current is approx. 80uA. |
 | GeneralIO | yes | yes | yes ||
 | GpioInterrupt | yes | yes | yes ||
-| BusyWait(TMicro, uint16_t) | yes | yes | yes | Uses the Systick timer. |
-| Counter(T32khz, uint32_t) | yes | yes | yes |Uses RTC (active in sleep mode), the component is reserved for Counter(TMilli) implementation.|
-| Alarm(T32khz, uint32_t) | yes | yes | yes | Uses RTC (active in sleep mode), the component is reserved for Alarm(TMilli) implementation. |
-| Counter(TMilli, uint32_t) | yes | yes | yes | The component is reserved for Timer(TMilli). |
-| Alarm(TMilli, uint32_t) | yes | yes | yes | The component is reserved for Timer(TMilli). |
-| Timer(TMilli) | yes | yes | yes ||
-| LocalTime(TMilli) | yes | yes | yes ||
-| Alarm(T32khz, uint32_t) | 0 | 0 | Stop| This is an alternative implementation for Alarm(T32khz,uint32_t) which actually operates at 31khz and is based on the system main clock (assuming 8mhz). When the alarm is enabled, the MCU does not go to sleep. This component is reserved for RadioAlarm component on SamR21 and on SamD20/D21 when using reb233xpro. |
-| UartByte| yes | yes | yes |
-| UartStream | partial | partial | partial |
+| BusyWait (TMicro, uint16_t) | yes | yes | yes | Uses the Systick timer. |
+| Counter (T32khz, uint32_t) | yes | yes | yes |Uses RTC (active in sleep mode), the component is reserved for Counter(TMilli) implementation.|
+| Alarm (T32khz, uint32_t) | yes | yes | yes | Uses RTC (active in sleep mode), the component is reserved for Alarm (TMilli) implementation. |
+| Counter (TMilli, uint32_t) | yes | yes | yes | The component is reserved for Timer(TMilli). |
+| Alarm (TMilli, uint32_t) | yes | yes | yes | The component is reserved for Timer(TMilli). |
+| Timer (TMilli) | yes | yes | yes ||
+| LocalTime (TMilli) | yes | yes | yes ||
+| Alarm (T32khz, uint32_t) | yes  | yes  | yes | This is an alternative implementation for Alarm(T32khz,uint32_t) which actually operates at 31khz and is based on the system main clock (assuming 8mhz). When the alarm is enabled, the MCU does not go to sleep. This component is reserved for RadioAlarm component on SamR21 and on SamD20/D21 when using reb233xpro. |
+| UartByte| yes | yes | yes ||
+| UartStream | partial | partial | partial | Transmit not tested, interrupt not implemented.|
+| SpiByte | yes | yes | yes ||
+| FastSpiByte| yes | yes | yes ||
+| SpiPacket| yes | yes | yes ||
+| I2CPacket| no | no | no | The port will be made soon. |
+| USB (CDC) | N/A | no | partial | Still under test, sleep not supported. Disabled by default. |
+| SerialActiveMessage | yes | yes | yes ||
+| Printf | yes | yes | yes ||
+| ActiveMessage (RfxLink) | yes | yes | yes | For D20 and D21 the reb233xpro sensorboard is required. Still need more debug, LowPowerListening in particular. |
+| TimeSync | no | no | no | Planned. |
+
 
 # Clock configuration
 The clock configuration file for Sam M0+ chips is located in tos/platforms/platform_name/config/conf_clocks.h . Basically the clock system of M0+ architecture is extremely flexible: it is based on 7 clock sources and 9 clock generators.
