@@ -40,7 +40,7 @@ async command void port_pin_set_config(
 				const uint8_t gpio_pin);
 }
 ```
-All these commands correspond to ASF c functions, thus by wiring the interface to another component it was possible to call each functions keeping the component design safe, the compilation faster and more efficient and the overall design more TinyOS friendly. However, this job was pretty tedious (especially re-wiring everything and updating the code to be compliant to C89) and it was hard to update each file in order to align the ASF version (which changes once each 2-3 months) with the wrapping code. This is the reason why I changed the approach with a less efficient but much more flexible implementation (actually, it took me just an hour to align the previous 3.31.0.46 asf version to the new 3.32.0.48).
+All these commands correspond to ASF c functions, thus by wiring the Hplxxxxx component to other components it was possible to call each ASF-like functions in the latters components. As a result, the TinyOS component based design was kept and the compilation of the code much faster and more efficient. However, this job was pretty tedious (especially re-wiring ASF functions that were called inside each c file) and it was hard to update the wrapping to new ASF versions (that changes once each 2-3 months). This is the reason why I changed the approach with a less efficient but much more flexible implementation (actually, it took me just an hour to align the previous 3.31.0.46 asf version to the new 3.32.0.48).
 
 # Patches
 Despite the inclusion of the ASF code is pretty straightforward, some changes need to be performed in some specific files due to declaration conflicts, keywords etc...
@@ -56,7 +56,7 @@ this code enables the c files to compile by using the correct types, but require
 The stdbool.h header needs to be commented out also in the **io.h** file that can be found in **tos/chips/cortex/sam/asf-sdk-version_number/sam0/utils/header_files**.
 
 ### module keyword
-Unfortunately, in some c files of the ASF, the **module** keyword in TinyOS is used for some variables. These variables need to be renamed (I used asf_module instead).
+Unfortunately, in some c files of the ASF, the **module** keyword in TinyOS is used for some variables name. These variables need to be renamed to something else (I used asf_module).
 
 ### C99 vs C89
-The ASF code is written following ANSI C99 while TinyOS, as far as I know, must be written in C89. This is the reason why all the external files are compiled by giving the **-std=c99** argument to the compiler. However, few header files written in C99, have some inlining that are used in the TinyOS wrappers and generate compiler errors. In this case, I need to manually change the code to make it C89 compliant (which typically consists in moving local variables declaration at the beginning of the C function, not a big deal).
+The ASF code is written following ANSI C99 while TinyOS, as far as I know, must be written in C89. This is the reason why all the external files are compiled by giving the **-std=c99** argument to the compiler. However, few header files written in C99, have some inlining that are used in the TinyOS wrappers and generate compilation errors. In this case, I need to manually change the code to make it C89 compliant (which typically consists in moving local variables declaration at the beginning of the C function which is not a big deal).
