@@ -12,5 +12,7 @@ Currently supported platforms:
 * SamR21 Xplained Pro - check the current port status [here](SamD20D21R21Xpro_status)
 * SamD21 Xplained Pro - check the current port status [here](SamD20D21R21Xpro_status)
 * SamD20 Xplained Pro - check the current port status [here](SamD20D21R21Xpro_status)
-* 32L476 Discovery - check the current port status [here](Disco476_status)
+* 32L476 Discovery - check the current port status [here](NucleoDisco476_status)
+* NUCLEO-L476RG - check the current port status [here](NucleoDisco476_status)
+
 
