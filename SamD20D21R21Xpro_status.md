@@ -21,7 +21,7 @@
 | USB (CDC) | N/A | no | partial | Still under test, sleep not supported. Disabled by default. |
 | SerialActiveMessage | yes | yes | yes ||
 | Printf | yes | yes | yes ||
-| ActiveMessage (RfxLink) | yes | yes | yes | For D20 and D21 the reb233xpro sensorboard is required. Still need more debug, LowPowerListening in particular. |
+| ActiveMessage (RfxLink) | yes | yes | yes | Requires a transceiver (use extension boards if not embedded in the micro) |
 | TimeSync | no | no | no | Planned. |
 
 
