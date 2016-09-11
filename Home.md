@@ -11,6 +11,6 @@ Currently supported frameworks:
 Currently supported platforms:
 * Atmel Xplained Pro: SamD20, SamD21, SamR21, SamW25 - check the current port status [here](SamD20D21R21Xpro_status)
 * STMicroelectronics Discovery boards: 32L476 Discovery - check the current port status [here](NucleoDisco476_status)
-* STMicroelectronics Discovery boards: NUCLEO-L476RG - check the current port status [here](NucleoDisco476_status)
+* STMicroelectronics Nucleo boards: NUCLEO-L476RG - check the current port status [here](NucleoDisco476_status)
 
 
