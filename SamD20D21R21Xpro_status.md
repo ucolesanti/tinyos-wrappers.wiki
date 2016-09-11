@@ -18,7 +18,7 @@
 | FastSpiByte| yes | yes | yes ||
 | SpiPacket| yes | yes | yes ||
 | I2CPacket| no | no | no | The port will be made soon. |
-| USB (CDC) | N/A | no | partial | Still under test, sleep not supported. Disabled by default. |
+| USB (CDC) | N/A | yes | yes | Further debug needed and some code cleanup. |
 | SerialActiveMessage | yes | yes | yes ||
 | Printf | yes | yes | yes ||
 | ActiveMessage (RfxLink) | yes | yes | yes | Requires a transceiver (use extension boards if not embedded in the micro) |
