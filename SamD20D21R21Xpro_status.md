@@ -13,7 +13,7 @@
 | LocalTime (TMilli) | yes | yes | yes ||
 | Alarm (T32khz, uint32_t) | yes  | yes  | yes | This is an alternative implementation for Alarm(T32khz,uint32_t) which actually operates at 31khz and is based on the system main clock (assuming 8mhz). When the alarm is enabled, the MCU does not go to sleep. This component is reserved for RadioAlarm component on SamR21 and on SamD20/D21 when using reb233xpro. |
 | UartByte| yes | yes | yes ||
-| UartStream | partial | partial | partial | Transmit not tested, interrupt not implemented.|
+| UartStream | yes| yes| yes||
 | SpiByte | yes | yes | yes ||
 | FastSpiByte| yes | yes | yes ||
 | SpiPacket| yes | yes | yes ||
