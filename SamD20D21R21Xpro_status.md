@@ -22,7 +22,7 @@
 | SerialActiveMessage | yes | yes | yes ||
 | Printf | yes | yes | yes ||
 | ActiveMessage (RfxLink) | yes | yes | yes | Requires a transceiver (use extension boards if not embedded in the micro) |
-| TimeSync | no | no | no | Planned. |
+| TimeSync | yes | yes | yes | |
 
 
 # Clock configuration
